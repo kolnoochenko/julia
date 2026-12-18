@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Доброго ранку, моє Сонечко</title>
+<meta name="claude:search" content="Анімована романтична листівка-відео українською: доброго ранку для коханої. Сонце сходить, текст ніжно з’являється по словах сцена за сценою. Схоже на відеопривітання або кінетичну типографіку.">
+<style>
+:root{--sky1:#1b1838;--sky2:#6b3f7a;--sky3:#f2a07b;--text:#fff6ea;--muted:rgba(255,246,234,.7)}
+@media (prefers-color-scheme: dark){:root{--sky1:#0f0d24}}
+:root:not([data-theme="light"]){color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#0f0d24;overflow:hidden}
+body{font-family:Georgia,'Times New Roman',serif;color:var(--text)}
+#stage{position:fixed;inset:0;overflow:hidden;background:linear-gradient(180deg,var(--sky1),var(--sky2) 60%,var(--sky3));transition:background 1s}
+#glow{position:absolute;left:50%;bottom:-30%;width:140vmax;height:140vmax;margin-left:-70vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,200,120,.55),rgba(255,150,100,.15) 40%,transparent 65%);transform:translateY(40%);transition:transform 2s linear,opacity 2s;opacity:.3}
+#sun{position:absolute;left:50%;bottom:0;width:30vmin;height:30vmin;margin-left:-15vmin;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3c4,#ffc766 60%,#ff9a5a);box-shadow:0 0 12vmin 4vmin rgba(255,190,100,.6);transform:translateY(110%);transition:transform 2s linear}
+.p{position:absolute;bottom:-10px;width:8px;height:8px;border-radius:50%;background:rgba(255,230,180,.7);animation:fl linear infinite}
+@keyframes fl{to{transform:translateY(-110vh) translateX(30px);opacity:0}}
+#txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 28px) 28px calc(env(safe-area-inset-bottom,0px) + 90px);text-align:center}
+#line{font-size:clamp(24px,5.2vw,46px);line-height:1.4;max-width:900px;text-shadow:0 2px 24px rgba(20,10,40,.55)}
+#line.big{font-size:clamp(32px,7vw,64px)}
+.w{display:inline-block;opacity:0;transform:translateY(12px);filter:blur(6px);transition:opacity .7s,transform .7s,filter .7s;margin-right:.28em}
+.w.on{opacity:1;transform:none;filter:none}
+#line.out .w{opacity:0;transform:translateY(-8px);filter:blur(4px);transition-delay:0s!important}
+#bar{position:absolute;left:0;top:0;height:3px;background:#ffd98f;width:0;padding-top:env(safe-area-inset-top,0px)}
+#ctl{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);text-align:center}
+button{font:inherit;font-size:16px;color:var(--text);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:12px 26px;cursor:pointer;backdrop-filter:blur(6px)}
+#start{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:rgba(15,13,36,.55);z-index:5;text-align:center;padding:24px}
+#start h1{font-size:clamp(26px,6vw,44px);font-weight:normal}
+#start.hide{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="glow"></div><div id="sun"></div>
+  <div id="bar"></div>
+  <div id="txt"><p id="line"></p></div>
+  <div id="ctl"><button id="rp" type="button">⟲ Спочатку</button></div>
+  <div id="start"><h1>Для тебе ☀️</h1><button id="go" type="button">▶ Дивитися</button></div>
+</div>
+<script>
+var S=[
+["Доброго ранку,<br>моє кохане Сонечко.",3800,1],
+["Я зараз дивлюся на цей ранок і думаю про те, наскільки ти стала для мене рідною.",6200],
+["Не просто близькою, а саме рідною: до мурашок, до тихої вдячності за те, що ти в мене є.",6800],
+["У нас бувають різні дні, непрості обставини, відстані й втома, але найголовніше залишається незмінним:",6800],
+["я хочу бути для тебе тим, хто бачить тебе справжню.",4600],
+["Не втомлену, не сильну за двох, а живу, чутливу, таку, якою ти є насправді.",6000],
+["Сьогодні, коли в тебе буде багато справ і мало часу на себе, хай тобі хоч на хвилину здасться, що я стою за спиною і просто тримаю тебе за руку.",8800],
+["Щоб не було так важко.<br>Щоб було легше дихати.",4800],
+["Люблю тебе глибоко, по-справжньому і назавжди.",5000,1],
+["Пам’ятаєш?<br>Forever, and one more day.",5000,1],
+["Гарного тобі дня, моя. ♥",5000,1]
+];
+var total=S.reduce(function(a,s){return a+s[1]+900},0),el=document.getElementById('line'),sun=document.getElementById('sun'),glow=document.getElementById('glow'),bar=document.getElementById('bar'),timers=[],t0=0,raf;
+function clr(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf)}
+function tick(){bar.style.width=Math.min(100,(Date.now()-t0)/total*100)+'%';raf=requestAnimationFrame(tick)}
+function words(h){return h.split('<br>').map(function(l){return l.split(' ').map(function(w){return '<span class="w">'+w+'</span>'}).join('')}).join('<br>')}
+function show(i){
+  if(i>=S.length){bar.style.width='100%';cancelAnimationFrame(raf);return}
+  var s=S[i];el.className=s[2]?'big':'';el.innerHTML=words(s[0]);
+  var ws=el.querySelectorAll('.w'),step=Math.min(260,Math.max(90,(s[1]*.45)/ws.length));
+  ws.forEach(function(w,k){w.style.transitionDelay=(k*step)+'ms';timers.push(setTimeout(function(){w.classList.add('on')},40))});
+  var p=(i+1)/S.length;
+  sun.style.transform='translateY('+(110-p*100)+'%)';
+  glow.style.transform='translateY('+(40-p*40)+'%)';glow.style.opacity=.3+p*.7;
+  timers.push(setTimeout(function(){el.classList.add('out')},s[1]));
+  timers.push(setTimeout(function(){show(i+1)},s[1]+900));
+}
+function play(){clr();el.innerHTML='';sun.style.transform='translateY(110%)';glow.style.opacity=.3;t0=Date.now();tick();timers.push(setTimeout(function(){show(0)},700))}
+for(var i=0;i<22;i++){var d=document.createElement('i');d.className='p';d.style.left=Math.random()*100+'%';d.style.animationDuration=(9+Math.random()*10)+'s';d.style.animationDelay=(-Math.random()*15)+'s';d.style.width=d.style.height=(3+Math.random()*6)+'px';document.getElementById('stage').appendChild(d)}
+document.getElementById('go').onclick=function(){document.getElementById('start').className='hide';play()};
+document.getElementById('rp').onclick=play;
+</script>
+</body>
+</html>
